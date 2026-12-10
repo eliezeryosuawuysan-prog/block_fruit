@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blox Fruit Slicer - Hand Tracking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Kanvas Utama Permainan -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD Atas Saat Bermain -->
+  <div id="ui-layer">
+    <div id="hud-top">
+      <div class="hud-left">
+        <div id="score-board">SKOR: <span id="score">0</span></div>
+        <div id="lives-board">❤️❤️❤️</div>
+      </div>
+
+      <div id="mode-switcher">
+        <button class="mode-btn active" data-mode="multi">Mode 5 Jari</button>
+        <button class="mode-btn" data-mode="single">Mode 1 Garis</button>
+      </div>
+
+      <div class="hud-right">
+        <button id="mute-btn" title="Musik & Suara">🔊</button>
+        <div id="timer-board">WAKTU: <span id="timer">60</span>s</div>
+      </div>
+    </div>
+
+    <div id="powerup-banner" class="hidden"></div>
+    <div id="combo-text"></div>
+  </div>
+
+  <!-- Peringatan Jika Tangan Keluar Kamera -->
+  <div id="hand-warning" class="hidden">✋ Arahkan tanganmu ke depan kamera</div>
+
+  <!-- LAYAR MENU AWAL (START SCREEN) -->
+  <div id="start-screen" class="overlay-screen">
+    <div class="modal-box">
+      <h1 class="title-gold">BLOX FRUIT SLICER</h1>
+      <p id="ai-status-text" class="status-pill">Menyiapkan kamera & AI tangan...</p>
+
+      <div class="guide-grid">
+        <div class="guide-item"><span>🍉</span><small>Buah +10</small></div>
+        <div class="guide-item"><span>🔮</span><small>Blox +25</small></div>
+        <div class="guide-item"><span>❄️</span><small>Ice Slow</small></div>
+        <div class="guide-item"><span>🔥</span><small>Frenzy</small></div>
+        <div class="guide-item danger"><span>💣</span><small>Bom Kalah</small></div>
+      </div>
+
+      <div class="mode-select-row">
+        <span>Mode Tebasan:</span>
+        <button class="start-mode-btn active" data-mode="multi">5 Jari</button>
+        <button class="start-mode-btn" data-mode="single">1 Garis</button>
+      </div>
+
+      <button id="start-btn" class="gesture-target primary-btn">
+        MULAI BERMAIN
+        <small>Klik atau tahan jari di tombol ini 1.2 detik</small>
+      </button>
+
+      <div class="leaderboard-mini">
+        <h3>🏆 TOP 5 SKOR TERTINGGI</h3>
+        <ol id="start-leaderboard-list"></ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYAR GAME OVER & RESTART -->
+  <div id="game-over-screen" class="overlay-screen hidden">
+    <div class="modal-box">
+      <h1 id="game-over-title" class="title-red">WAKTU HABIS!</h1>
+      <p id="game-over-reason" class="subtitle">Permainan selesai</p>
+
+      <div class="final-stats">
+        <div>Mode: <span id="final-mode">5 Jari</span></div>
+        <div>Skor Akhir: <span id="final-score">0</span></div>
+      </div>
+
+      <div class="save-score-row">
+        <input type="text" id="player-name-input" maxlength="12" placeholder="Nama Pemain" value="Yosua" />
+        <button id="save-score-btn">Simpan Skor</button>
+      </div>
+
+      <div class="leaderboard-mini">
+        <h3>🏆 PAPAN SKOR LOKAL</h3>
+        <ol id="gameover-leaderboard-list"></ol>
+      </div>
+
+      <div class="modal-actions">
+        <button id="restart-btn" class="gesture-target primary-btn">
+          MAIN LAGI (RESTART)
+          <small>Klik atau tahan jari 1.2 detik</small>
+        </button>
+        <button id="switch-restart-btn" class="gesture-target secondary-btn">
+          GANTI MODE & MAIN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini-cam pemantau posisi tangan -->
+  <div id="cam-preview-box">
+    <video id="webcam" autoplay playsinline muted></video>
+    <span>Sensor Tangan</span>
+  </div>
+
+  <!-- Kanvas Khusus Garis Tangan (Selalu di Lapisan Paling Atas) -->
+  <canvas id="cursorCanvas"></canvas>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
